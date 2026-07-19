@@ -47,10 +47,21 @@ const services = [
   },
 ];
 
-const topics = [
-  "Consent", "Pleasure", "PrEP", "STI Prevention", "Communication",
-  "Boundaries", "Anatomy", "Situationships", "Kink 101", "Aftercare",
-  "Contraception", "Testing", "Intimacy", "Body Literacy",
+const topics: { name: string; blurb: string; tag: string }[] = [
+  { name: "Consent", tag: "Foundations", blurb: "Enthusiastic, ongoing, and revocable. Consent isn't a checkbox — it's a conversation you keep having." },
+  { name: "Pleasure", tag: "Core", blurb: "Pleasure is a right, not a reward. Learn the map of your own body before anyone else tries to draw it for you." },
+  { name: "PrEP", tag: "Prevention", blurb: "Pre-exposure prophylaxis, plain-English. Who it's for, how it works, and how to actually get on it." },
+  { name: "STI Prevention", tag: "Prevention", blurb: "Barriers, testing cadence, and the honest conversation to have before, during, and after." },
+  { name: "Communication", tag: "Skills", blurb: "The scripts nobody taught you — for asking, refusing, redirecting, and telling the truth in bed." },
+  { name: "Boundaries", tag: "Skills", blurb: "Boundaries aren't walls. They're the terms of engagement that let intimacy actually happen." },
+  { name: "Anatomy", tag: "Body Literacy", blurb: "The parts, the nerves, the myths. What your 8th-grade health teacher glossed over." },
+  { name: "Situationships", tag: "Relationships", blurb: "Defining the undefined without losing your peace — or your standards." },
+  { name: "Kink 101", tag: "Advanced", blurb: "Negotiation, safe words, and the ethics of play. Curiosity welcome, judgment left at the door." },
+  { name: "Aftercare", tag: "Advanced", blurb: "The part after the part. Emotional and physical check-ins that make everything before it safer." },
+  { name: "Contraception", tag: "Prevention", blurb: "Every method, side effects included. You deserve the trade-offs, not just the pamphlet." },
+  { name: "Testing", tag: "Prevention", blurb: "How often, where to go, what to actually ask for. Testing is self-care — and partner care." },
+  { name: "Intimacy", tag: "Core", blurb: "Emotional proximity is a skill. Sex is easier when you're actually letting someone in." },
+  { name: "Body Literacy", tag: "Body Literacy", blurb: "Cycle tracking, arousal patterns, pain signals — reading the language your body already speaks." },
 ];
 
 const reviews = [
