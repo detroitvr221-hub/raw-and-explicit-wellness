@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import heroImg from "@/assets/hero.png";
 import logoImg from "@/assets/logo.png";
 
@@ -46,10 +47,21 @@ const services = [
   },
 ];
 
-const topics = [
-  "Consent", "Pleasure", "PrEP", "STI Prevention", "Communication",
-  "Boundaries", "Anatomy", "Situationships", "Kink 101", "Aftercare",
-  "Contraception", "Testing", "Intimacy", "Body Literacy",
+const topics: { name: string; blurb: string; tag: string }[] = [
+  { name: "Consent", tag: "Foundations", blurb: "Enthusiastic, ongoing, and revocable. Consent isn't a checkbox — it's a conversation you keep having." },
+  { name: "Pleasure", tag: "Core", blurb: "Pleasure is a right, not a reward. Learn the map of your own body before anyone else tries to draw it for you." },
+  { name: "PrEP", tag: "Prevention", blurb: "Pre-exposure prophylaxis, plain-English. Who it's for, how it works, and how to actually get on it." },
+  { name: "STI Prevention", tag: "Prevention", blurb: "Barriers, testing cadence, and the honest conversation to have before, during, and after." },
+  { name: "Communication", tag: "Skills", blurb: "The scripts nobody taught you — for asking, refusing, redirecting, and telling the truth in bed." },
+  { name: "Boundaries", tag: "Skills", blurb: "Boundaries aren't walls. They're the terms of engagement that let intimacy actually happen." },
+  { name: "Anatomy", tag: "Body Literacy", blurb: "The parts, the nerves, the myths. What your 8th-grade health teacher glossed over." },
+  { name: "Situationships", tag: "Relationships", blurb: "Defining the undefined without losing your peace — or your standards." },
+  { name: "Kink 101", tag: "Advanced", blurb: "Negotiation, safe words, and the ethics of play. Curiosity welcome, judgment left at the door." },
+  { name: "Aftercare", tag: "Advanced", blurb: "The part after the part. Emotional and physical check-ins that make everything before it safer." },
+  { name: "Contraception", tag: "Prevention", blurb: "Every method, side effects included. You deserve the trade-offs, not just the pamphlet." },
+  { name: "Testing", tag: "Prevention", blurb: "How often, where to go, what to actually ask for. Testing is self-care — and partner care." },
+  { name: "Intimacy", tag: "Core", blurb: "Emotional proximity is a skill. Sex is easier when you're actually letting someone in." },
+  { name: "Body Literacy", tag: "Body Literacy", blurb: "Cycle tracking, arousal patterns, pain signals — reading the language your body already speaks." },
 ];
 
 const reviews = [
@@ -436,21 +448,66 @@ function Classes() {
 }
 
 function Topics() {
+  const [active, setActive] = useState(0);
+  const current = topics[active];
   return (
     <section className="bg-signal text-paper overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 py-20">
-        <div className="text-[11px] tracking-[0.3em] uppercase opacity-80">On the Syllabus</div>
-        <div className="mt-6 flex flex-wrap gap-x-3 gap-y-4">
-          {topics.map((t, i) => (
-            <span
-              key={t}
-              className="font-display text-4xl md:text-6xl leading-none"
-              style={{ opacity: 0.55 + ((i % 5) * 0.09) }}
+      <div className="mx-auto max-w-[1400px] px-6 py-20 lg:py-28">
+        <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
+          <div className="text-[11px] tracking-[0.3em] uppercase opacity-80">On the Syllabus</div>
+          <div className="text-[11px] tracking-[0.3em] uppercase opacity-70">
+            Tap a topic → {String(active + 1).padStart(2, "0")}/{String(topics.length).padStart(2, "0")}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-x-1 gap-y-3">
+          {topics.map((t, i) => {
+            const isActive = i === active;
+            return (
+              <button
+                key={t.name}
+                type="button"
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+                className={
+                  "font-display text-4xl md:text-6xl lg:text-7xl leading-none px-2 py-1 transition-all duration-300 cursor-pointer select-none " +
+                  (isActive
+                    ? "text-paper scale-105 [text-shadow:0_0_0_currentColor]"
+                    : "text-paper/45 hover:text-paper/90")
+                }
+              >
+                {t.name}
+                <span className="text-paper/40 mx-2">/</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Live detail panel */}
+        <div className="mt-12 grid grid-cols-12 gap-6 border-t border-paper/25 pt-8">
+          <div className="col-span-12 md:col-span-3">
+            <div className="text-[10px] tracking-[0.3em] uppercase opacity-70">Category</div>
+            <div className="mt-2 font-display text-3xl">{current.tag}</div>
+            <div className="mt-6 text-[10px] tracking-[0.3em] uppercase opacity-70">Lesson</div>
+            <div className="mt-2 font-display text-4xl md:text-5xl leading-none">
+              {String(active + 1).padStart(2, "0")}
+            </div>
+          </div>
+          <div className="col-span-12 md:col-span-9 md:pl-8 md:border-l border-paper/25">
+            <h3 className="font-display text-5xl md:text-6xl lg:text-7xl leading-[0.9]">
+              {current.name}
+              <span className="text-paper/60">.</span>
+            </h3>
+            <p className="mt-6 font-serif italic text-xl md:text-2xl leading-snug max-w-2xl text-balance">
+              {current.blurb}
+            </p>
+            <a
+              href="#contact"
+              className="mt-8 inline-flex items-center gap-3 border border-paper px-5 py-3 text-[11px] tracking-[0.25em] uppercase hover:bg-paper hover:text-signal transition"
             >
-              {t}
-              <span className="text-paper/60 mx-2">/</span>
-            </span>
-          ))}
+              Book this lesson <span aria-hidden>→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
