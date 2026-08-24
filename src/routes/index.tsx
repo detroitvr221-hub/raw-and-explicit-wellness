@@ -126,7 +126,7 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center gap-3">
-          <img src={logoImg} alt="Raw and Explicit" className="h-9 w-auto" />
+          <img src={logoImg} alt="raw and explicit" className="h-9 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wide uppercase">
           {nav.map((n) => (
