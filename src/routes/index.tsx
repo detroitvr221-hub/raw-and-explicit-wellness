@@ -56,7 +56,7 @@ const topics: { name: string; blurb: string; tag: string }[] = [
   { name: "Boundaries", tag: "Skills", blurb: "Boundaries aren't walls. They're the terms of engagement that let intimacy actually happen." },
   { name: "Anatomy", tag: "Body Literacy", blurb: "The parts, the nerves, the myths. What your 8th-grade health teacher glossed over." },
   { name: "Situationships", tag: "Relationships", blurb: "Defining the undefined without losing your peace — or your standards." },
-  { name: "Kink 101", tag: "Advanced", blurb: "Negotiation, safe words, and the ethics of play. Curiosity welcome, judgment left at the door." },
+  { name: "Aftercare", tag: "Advanced", blurb: "The part after the part. Emotional and physical check-ins that make everything before it safer." },
   { name: "Aftercare", tag: "Advanced", blurb: "The part after the part. Emotional and physical check-ins that make everything before it safer." },
   { name: "Contraception", tag: "Prevention", blurb: "Every method, side effects included. You deserve the trade-offs, not just the pamphlet." },
   { name: "Testing", tag: "Prevention", blurb: "How often, where to go, what to actually ask for. Testing is self-care — and partner care." },
