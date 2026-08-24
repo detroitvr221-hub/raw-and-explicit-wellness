@@ -23,9 +23,9 @@ const nav = [
 const services = [
   {
     n: "01",
-    title: "Sensual Riding",
-    kicker: "Signature Class",
-    body: "A confidence-forward experience for women reclaiming pleasure, power, and body literacy. Movement, technique, and the conversation nobody had with you.",
+    title: "Consulting Services",
+    kicker: "For Organizations",
+    body: "Expert-led consulting for brands, clinics, schools, and community organizations building sexual health, equity, and education programs that actually land.",
   },
   {
     n: "02",
