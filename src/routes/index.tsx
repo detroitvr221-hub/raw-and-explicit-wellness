@@ -6,7 +6,12 @@ import logoImg from "@/assets/logo.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { property: "og:image", content: "https://www.rawandexplicit.com/og.png" },
+      { title: "Raw and Explicit | MeYonna SwaVaye" },
+      { name: "description", content: "Sexual health education, consulting, and workshops with certified sexologist MeYonna SwaVaye." },
+      { property: "og:title", content: "Raw and Explicit | MeYonna SwaVaye" },
+      { property: "og:description", content: "Sexual health education, consulting, and workshops with certified sexologist MeYonna SwaVaye." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -202,7 +207,7 @@ function Hero() {
           <div className="relative h-[520px] lg:h-full min-h-[600px] w-full overflow-hidden bg-ink">
             <img
               src={heroImg}
-              alt="Me'Yonna, certified sexologist, holding a green apple"
+              alt="MeYonna SwaVaye, certified sexologist, holding a green apple"
               className="absolute inset-0 h-full w-full object-cover object-[30%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-signal/25 mix-blend-multiply" />
@@ -213,7 +218,7 @@ function Hero() {
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-paper">
               <div>
                 <div className="text-[10px] tracking-[0.3em] uppercase opacity-80">Featuring</div>
-                <div className="font-serif italic text-2xl mt-1">Me&rsquo;Yonna &ldquo;SwaVaye&rdquo;</div>
+                <div className="font-serif italic text-2xl mt-1">MeYonna SwaVaye</div>
               </div>
               <div className="text-right text-[10px] tracking-[0.3em] uppercase opacity-80">
                 The Urban <br /> Sexual Health <br /> Educator
@@ -354,9 +359,9 @@ function Instructor() {
         <div className="col-span-12 lg:col-span-7 lg:pl-10">
           <div className="text-[11px] tracking-[0.3em] uppercase text-signal">Meet Your Instructor</div>
           <h2 className="mt-4 font-display text-6xl lg:text-8xl leading-[0.9]">
-            Me&rsquo;Yonna
+            MeYonna{" "}
             <br />
-            <span className="italic font-serif text-5xl lg:text-7xl">&ldquo;SwaVaye&rdquo;</span>
+            <span className="italic font-serif text-5xl lg:text-7xl">SwaVaye</span>
           </h2>
           <p className="mt-8 font-serif text-xl leading-snug text-ink/80 max-w-xl">
             Certified sexologist, urban sexual health educator, and unapologetic voice for the

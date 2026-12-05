@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -34,7 +35,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -81,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Certified sexologist Me'Yonna 'SwaVaye' — reducing stigma around sex and sexuality through raw, explicit, honest education. Classes, coaching, and events.",
+          "Certified sexologist MeYonna SwaVaye — reducing stigma around sex and sexuality through raw, explicit, honest education. Classes, coaching, and events.",
       },
       { name: "author", content: "Raw & Explicit" },
       { property: "og:title", content: "Raw & Explicit — Sexual Health Education, Uncensored" },
